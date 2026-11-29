@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>周念慈 — 设计工程师</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sheet: #F5F6F4;
+      --ink: #1A2330;
+      --cobalt: #2150C8;
+      --seal: #B51E2B;
+      --rule: #D4D8DC;
+      --mute: #5C6670;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC",
+                   "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--sheet);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    a { color: var(--cobalt); }
+    a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+    .page { max-width: 920px; margin: 0 auto; padding: 2.4rem 6vw 4rem; }
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: start;
+      padding-bottom: 1.6rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    h1 {
+      font-size: clamp(2.6rem, 7vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .title {
+      margin-top: 0.55rem;
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+    .meta { margin-top: 0.45rem; color: var(--mute); font-size: 0.92rem; }
+    .meta-links { display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; margin-top: 0.25rem; }
+    .meta a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+    .meta a:hover { border-bottom-color: var(--cobalt); color: var(--cobalt); }
+    .seal {
+      width: 92px;
+      height: 92px;
+      color: var(--seal);
+      flex-shrink: 0;
+    }
+    .pitch {
+      margin: 1.6rem 0 2.4rem;
+      font-size: 1.12rem;
+      max-width: 40rem;
+    }
+    h2 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cobalt);
+      margin: 0 0 1rem;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 3rem;
+    }
+    .job { padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+    .job:last-child { border-bottom: 1px solid var(--rule); }
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: baseline;
+    }
+    .job h3 { font-size: 1.05rem; font-weight: 700; }
+    .when { color: var(--mute); font-size: 0.88rem; white-space: nowrap; }
+    .org { color: var(--mute); font-size: 0.92rem; margin: 0.15rem 0 0.5rem; }
+    .job ul { padding-left: 1.1rem; }
+    .job li { margin: 0.25rem 0; }
+    .side section { margin-bottom: 1.8rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chips span {
+      border: 1px solid var(--rule);
+      padding: 0.2rem 0.55rem;
+      font-size: 0.85rem;
+    }
+    .edu p { margin-bottom: 0.7rem; }
+    .edu strong { display: block; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      color: var(--mute);
+      font-size: 0.8rem;
+    }
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; }
+      .seal { width: 72px; height: 72px; }
+      .job-top { flex-direction: column; gap: 0.15rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    @media print {
+      body { background: white; }
+      a { color: inherit; text-decoration: none; }
+      .page { padding: 0; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>周念慈</h1>
+        <p class="title">设计工程师</p>
+        <p class="meta">杭州 · 可远程</p>
+        <p class="meta meta-links">
+          <a href="mailto:nianci.zhou@example.com">nianci.zhou@example.com</a>
+          <a href="#work">作品选录</a>
+        </p>
+      </div>
+      <svg class="seal" viewBox="0 0 100 100" role="img" aria-label="周念慈印">
+        <rect x="3" y="3" width="94" height="94" fill="none" stroke="currentColor" stroke-width="6"/>
+        <rect x="11" y="11" width="78" height="78" fill="none" stroke="currentColor" stroke-width="1.25"/>
+        <text x="70" y="42" text-anchor="middle" fill="currentColor"
+              font-family="Noto Serif CJK SC, Noto Serif SC, STSong, SimSun, serif"
+              font-size="26" font-weight="700">周</text>
+        <text x="70" y="76" text-anchor="middle" fill="currentColor"
+              font-family="Noto Serif CJK SC, Noto Serif SC, STSong, SimSun, serif"
+              font-size="26" font-weight="700">念</text>
+        <text x="30" y="42" text-anchor="middle" fill="currentColor"
+              font-family="Noto Serif CJK SC, Noto Serif SC, STSong, SimSun, serif"
+              font-size="26" font-weight="700">慈</text>
+        <text x="30" y="76" text-anchor="middle" fill="currentColor"
+              font-family="Noto Serif CJK SC, Noto Serif SC, STSong, SimSun, serif"
+              font-size="26" font-weight="700">印</text>
+      </svg>
+    </header>
+
+    <p class="pitch">把设计稿做成可维护的前端，也把工程约束提前带进设计讨论。过去六年在工具产品和内容站点之间工作，擅长把复杂流程收成一条清楚的路径。</p>
+
+    <div class="layout">
+      <div>
+        <h2>经历</h2>
+        <article class="job">
+          <div class="job-top">
+            <h3>设计工程师</h3>
+            <span class="when">2023 — 至今</span>
+          </div>
+          <p class="org">青渚科技 · 杭州</p>
+          <ul>
+            <li>负责设计系统的代码交付，将组件文档与实现保持同步，减少设计与开发来回。</li>
+            <li>重做账户与权限设置流程，将完成关键任务的步骤从九步收到四步。</li>
+            <li>与研究同事一起做可用性测试，把高频问题写进每个迭代的验收标准。</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-top">
+            <h3>前端开发</h3>
+            <span class="when">2020 — 2023</span>
+          </div>
+          <p class="org">南枝工作室 · 杭州</p>
+          <ul>
+            <li>为出版社和文化机构做官方站点与活动页，注意排版、加载和后台编辑体验。</li>
+            <li>搭建内部内容发布工具，编辑可以在当天下午完成一次专题更新。</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-top">
+            <h3>产品设计实习生</h3>
+            <span class="when">2019</span>
+          </div>
+          <p class="org">一所在杭州的工具型创业公司</p>
+          <ul>
+            <li>跟完成人做新用户引导，写第一版空状态和错误提示文案。</li>
+          </ul>
+        </article>
+
+        <h2 id="work" style="margin-top:2.2rem">作品选录</h2>
+        <article class="job">
+          <div class="job-top">
+            <h3>权限设置改版</h3>
+            <span class="when">2024</span>
+          </div>
+          <p class="org">青渚科技</p>
+          <p>把「谁能看见什么」从分散的开关收成一份可读的权限说明，客服相关咨询当季下降约三成。</p>
+        </article>
+        <article class="job">
+          <div class="job-top">
+            <h3>馆方展览站点模板</h3>
+            <span class="when">2022</span>
+          </div>
+          <p class="org">南枝工作室</p>
+          <p>给中小型展览使用的单页模板，编辑填三项内容即可发布，已用于六场展览。</p>
+        </article>
+      </div>
+
+      <aside class="side">
+        <section>
+          <h2>技能</h2>
+          <div class="chips">
+            <span>界面设计</span>
+            <span>设计系统</span>
+            <span>HTML / CSS</span>
+            <span>JavaScript</span>
+            <span>无障碍基础</span>
+            <span>可用性测试</span>
+            <span>文案与空状态</span>
+          </div>
+        </section>
+        <section class="edu">
+          <h2>教育</h2>
+          <p><strong>中国美术学院</strong>视觉传达 · 本科　2015 — 2019</p>
+        </section>
+        <section>
+          <h2>语言</h2>
+          <p>中文（工作语言）<br>英语（读写流畅，会议可跟进）</p>
+        </section>
+        <section>
+          <h2>联系</h2>
+          <p>寻找设计工程或产品设计岗位。<br>可在杭州办公，也可远程。</p>
+          <p style="margin-top:0.6rem"><a href="mailto:nianci.zhou@example.com">写信给我</a></p>
+        </section>
+      </aside>
+    </div>
+    <footer>演示简历，人物、公司与项目均为虚构　© 2026</footer>
+  </div>
+</body>
+</html>

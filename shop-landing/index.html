@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>北窗烘焙 — 小批量咖啡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest: #16352A;
+      --moss: #2A5A45;
+      --bone: #F3EFE4;
+      --amber: #E6A51A;
+      --ink: #12211B;
+      --steam: #8FA89A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC",
+                   "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bone);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 5vw;
+      background: var(--forest);
+      color: var(--bone);
+    }
+    .brand {
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+    nav { display: flex; gap: 1.25rem; font-size: 0.88rem; font-weight: 500; }
+    nav a { text-decoration: none; color: var(--bone); }
+    nav a:hover, nav a:focus-visible { color: var(--amber); outline: none; }
+    .hero {
+      background: var(--forest);
+      color: var(--bone);
+      padding: 0 5vw 4.5rem;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 3rem;
+      align-items: end;
+    }
+    .ticket {
+      display: inline-block;
+      background: var(--amber);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      padding: 0.4rem 0.75rem;
+      margin: 1.6rem 0 1.8rem;
+    }
+    h1 {
+      font-weight: 900;
+      font-size: clamp(3rem, 9vw, 6.4rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+    .hero-lead {
+      margin-top: 1.3rem;
+      max-width: 28rem;
+      font-size: 1.05rem;
+      color: color-mix(in srgb, var(--bone) 85%, var(--steam));
+    }
+    .cta {
+      display: inline-block;
+      margin-top: 1.8rem;
+      background: var(--amber);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 900;
+      padding: 0.85rem 1.3rem;
+    }
+    .cta:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+    .window {
+      background: var(--moss);
+      min-height: 22rem;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .window::after {
+      content: "";
+      position: absolute;
+      right: -10%;
+      top: 18%;
+      width: 14rem;
+      height: 14rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243,239,228,0.16), transparent 68%);
+    }
+    .pane-label { font-size: 0.8rem; color: var(--steam); letter-spacing: 0.06em; }
+    .window strong {
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-weight: 900;
+      line-height: 1.25;
+      position: relative;
+    }
+    .window span.addr { font-size: 0.88rem; color: var(--steam); position: relative; }
+    .menu { padding: 4.2rem 5vw 3rem; }
+    .menu h2, .story h2, .visit h2 {
+      font-weight: 900;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      margin-bottom: 0.4rem;
+    }
+    .sub { color: #3d5549; margin-bottom: 1.8rem; }
+    .lot {
+      display: grid;
+      grid-template-columns: 4.5rem 1.4fr 0.8fr 5.5rem;
+      gap: 1rem;
+      align-items: baseline;
+      padding: 1.15rem 0;
+      border-top: 1px solid color-mix(in srgb, var(--forest) 22%, transparent);
+    }
+    .lot:last-of-type { border-bottom: 1px solid color-mix(in srgb, var(--forest) 22%, transparent); }
+    .weight { font-weight: 900; color: var(--forest); }
+    .lot h3 { font-size: 1.15rem; font-weight: 700; }
+    .lot .meta { color: #3d5549; font-size: 0.9rem; }
+    .price { font-weight: 700; text-align: right; }
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 2.5rem;
+      padding: 1rem 5vw 4.5rem;
+    }
+    .story p { margin-bottom: 1rem; max-width: 38rem; }
+    .visit {
+      background: var(--ink);
+      color: var(--bone);
+      padding: 4.2rem 5vw;
+    }
+    .visit .sub { color: var(--steam); }
+    .hours {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.8rem 0 2rem;
+    }
+    .hours h3 { font-weight: 700; margin-bottom: 0.35rem; color: var(--amber); font-size: 0.95rem; }
+    form { display: grid; gap: 0.9rem; max-width: 28rem; }
+    label { font-size: 0.8rem; color: var(--steam); }
+    input, textarea {
+      width: 100%;
+      margin-top: 0.25rem;
+      background: transparent;
+      border: 1px solid color-mix(in srgb, var(--bone) 30%, transparent);
+      color: var(--bone);
+      font: inherit;
+      padding: 0.55rem 0.7rem;
+    }
+    input:focus-visible, textarea:focus-visible { outline: 2px solid var(--amber); }
+    button {
+      justify-self: start;
+      background: var(--amber);
+      color: var(--ink);
+      border: 0;
+      font: inherit;
+      font-weight: 900;
+      padding: 0.75rem 1.25rem;
+      cursor: pointer;
+    }
+    button:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+    .note { display: none; color: var(--amber); }
+    footer {
+      background: var(--ink);
+      color: var(--steam);
+      padding: 0 5vw 1.8rem;
+      font-size: 0.8rem;
+    }
+    @media (max-width: 800px) {
+      .hero, .story, .hours { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(2.8rem, 16vw, 4rem); }
+      .window { min-height: 14rem; }
+      .lot { grid-template-columns: 3.6rem 1fr auto; grid-template-rows: auto auto; }
+      .lot .meta { grid-column: 2 / 3; }
+      .price { grid-row: 1 / 3; align-self: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top">北窗烘焙</a>
+    <nav>
+      <a href="#menu">本周豆子</a>
+      <a href="#story">关于北窗</a>
+      <a href="#visit">预约到店</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div>
+      <p class="ticket">今日出炉 · 衣索比亚 古吉</p>
+      <h1>窗口朝北，<br>豆子刚好。</h1>
+      <p class="hero-lead">上海杨浦的一间小烘焙室。每周只烘三种豆子，卖完就等下周。不追求货架上永远有货，只追求杯里干净。</p>
+      <a class="cta" href="#visit">预约本周烘焙</a>
+    </div>
+    <aside class="window" aria-hidden="false">
+      <p class="pane-label">北窗 · 杨浦</p>
+      <strong>周二至周日<br>11:00–18:30<br>周一休息、烘焙</strong>
+      <span class="addr">长阳路旁一条弄堂，看见绿色铁门就对了</span>
+    </aside>
+  </section>
+
+  <section class="menu" id="menu">
+    <h2>本周豆子</h2>
+    <p class="sub">200 克袋装，周日晚截止预约，周三后可到店取。</p>
+    <article class="lot">
+      <span class="weight">200g</span>
+      <h3>衣索比亚 古吉 水洗</h3>
+      <p class="meta">浅烘 · 茉莉、柠檬皮、蜂蜜</p>
+      <p class="price">¥68</p>
+    </article>
+    <article class="lot">
+      <span class="weight">200g</span>
+      <h3>哥伦比亚 乌伊拉</h3>
+      <p class="meta">中浅 · 红苹果、可可、蔗糖</p>
+      <p class="price">¥58</p>
+    </article>
+    <article class="lot">
+      <span class="weight">200g</span>
+      <h3>云南 保山 日晒</h3>
+      <p class="meta">中烘 · 红糖、梅子、坚果</p>
+      <p class="price">¥48</p>
+    </article>
+  </section>
+
+  <section class="story" id="story">
+    <h2>关于北窗</h2>
+    <div>
+      <p>店名来自烘焙室那扇朝北的窗。光线稳，不晒，适合看豆色，也适合坐下来把一杯咖啡喝完。</p>
+      <p>主理人陈满，以前在餐厅做甜点，后来改去学烘焙。2019 年把这间十来平的房间改成烘焙室，一周开六天门，周一关店烘豆子。</p>
+      <p>没有会员卡，也没有线上商城。想喝哪一支，留言或到店说一声就好。烘焙记录会写在纸袋侧面，方便你回去对照自己的冲煮。</p>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <h2>到店与预约</h2>
+    <p class="sub">豆子有限，建议先留言。也可以直接推门进来，坐下喝一杯当日手冲。</p>
+    <div class="hours">
+      <div>
+        <h3>营业</h3>
+        <p>周二至周日 11:00–18:30<br>周一闭店烘焙</p>
+      </div>
+      <div>
+        <h3>取豆</h3>
+        <p>预约后周三至周日到店取<br>不邮寄，避免豆子在路上变差</p>
+      </div>
+      <div>
+        <h3>地址</h3>
+        <p>上海市杨浦区长阳路<br>（演示站点，地址为虚构）</p>
+      </div>
+    </div>
+    <form action="#" method="post">
+      <div>
+        <label for="name">称呼</label>
+        <input id="name" name="name" required autocomplete="name" />
+      </div>
+      <div>
+        <label for="want">想预约的豆子与数量</label>
+        <textarea id="want" name="want" rows="3" required></textarea>
+      </div>
+      <button type="submit">提交预约留言</button>
+      <p class="note" id="note">这是演示站点，留言不会真正发出。</p>
+    </form>
+  </section>
+  <footer>© 2026 北窗烘焙　演示作品，店名与人物均为虚构</footer>
+  <script>
+    document.querySelector("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("note").style.display = "block";
+    });
+  </script>
+</body>
+</html>
